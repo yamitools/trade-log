@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import AppLayout from './components/AppLayout';
 import Dashboard from './pages/Dashboard';
 import Trades from './pages/Trades';
+import NewTrade from './pages/NewTrade';
 import Setups from './pages/Setups';
 import Settings from './pages/Settings';
 import Login from './pages/Login';
@@ -21,6 +22,7 @@ export default function App() {
               <Route path="/" element={<Dashboard />} />
               <Route path="/dashboard" element={<Dashboard />} />
               <Route path="/trades" element={<Trades />} />
+              <Route path="/trades/new" element={<NewTrade />} />
               <Route path="/setups" element={<Setups />} />
               <Route path="/settings" element={<Settings />} />
             </Route>

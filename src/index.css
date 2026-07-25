@@ -1,12 +1,10 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-@layer base {
-  :root {
-    --background: 0 0% 4%;
-    --foreground: 0 0% 98%;
-  }
+@theme {
+  --color-background: #0a0a0a;
+  --color-foreground: #fafafa;
+  --color-profit: #22c55e;
+  --color-loss: #ef4444;
 }
 
 body {

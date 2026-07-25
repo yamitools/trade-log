@@ -3,6 +3,7 @@ import AppLayout from './components/AppLayout';
 import Dashboard from './pages/Dashboard';
 import Trades from './pages/Trades';
 import NewTrade from './pages/NewTrade';
+import TradeDetail from './pages/TradeDetail';
 import Setups from './pages/Setups';
 import Settings from './pages/Settings';
 import Login from './pages/Login';
@@ -23,6 +24,7 @@ export default function App() {
               <Route path="/dashboard" element={<Dashboard />} />
               <Route path="/trades" element={<Trades />} />
               <Route path="/trades/new" element={<NewTrade />} />
+              <Route path="/trades/:id" element={<TradeDetail />} />
               <Route path="/setups" element={<Setups />} />
               <Route path="/settings" element={<Settings />} />
             </Route>

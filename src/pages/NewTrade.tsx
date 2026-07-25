@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../supabaseClient';
 
@@ -23,14 +23,22 @@ export default function NewTrade() {
   const [followedPlan, setFollowedPlan] = useState(true);
   const [notes, setNotes] = useState('');
 
-  const [pnl, setPnl] = useState<number | null>(null);
-
   useEffect(() => {
     fetchSetups();
   }, []);
 
-  useEffect(() => {
-    calculatePnl();
+  const pnl = useMemo(() => {
+    const entry = parseFloat(entryPrice);
+    const exit = parseFloat(exitPrice);
+    const tradeSize = parseFloat(size);
+
+    if (!Number.isFinite(entry) || !Number.isFinite(exit) || !Number.isFinite(tradeSize)) {
+      return null;
+    }
+
+    return direction === 'long'
+      ? (exit - entry) * tradeSize
+      : (entry - exit) * tradeSize;
   }, [entryPrice, exitPrice, size, direction]);
 
   const fetchSetups = async () => {
@@ -45,24 +53,6 @@ export default function NewTrade() {
       setSetups(data || []);
     }
     setLoading(false);
-  };
-
-  const calculatePnl = () => {
-    const entry = parseFloat(entryPrice);
-    const exit = parseFloat(exitPrice);
-    const tradeSize = parseFloat(size);
-
-    if (entry && exit && tradeSize) {
-      let calculatedPnl: number;
-      if (direction === 'long') {
-        calculatedPnl = (exit - entry) * tradeSize;
-      } else {
-        calculatedPnl = (entry - exit) * tradeSize;
-      }
-      setPnl(calculatedPnl);
-    } else {
-      setPnl(null);
-    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
